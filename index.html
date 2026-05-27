@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surafel Birhanu | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Surafel Birhanu – CS Student, Frontend Developer, UI/UX Designer, Photographer & Graphics Designer." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <!-- Animated logo mark -->
+      <div class="loader-logo">
+        <span class="loader-bracket">&lt;</span>
+        <span class="loader-initials">SB</span>
+        <span class="loader-bracket">/&gt;</span>
+      </div>
+      <!-- Name + tagline -->
+      <p class="loader-name">Surafel Birhanu</p>
+      <p class="loader-tagline">CS Student · Developer ·photographer · Designer</p>
+      <!-- Progress bar -->
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== READING PROGRESS BAR ===== -->
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <!-- ===== CURSOR TRAIL ===== -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== KEYBOARD SHORTCUTS PANEL ===== -->
+  <div class="shortcuts-overlay" id="shortcuts-overlay">
+    <div class="shortcuts-panel glass">
+      <div class="shortcuts-header">
+        <h3><i class='bx bx-keyboard'></i> Keyboard Shortcuts</h3>
+        <button class="shortcuts-close" id="shortcuts-close"><i class='bx bx-x'></i></button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><kbd>H</kbd><span>Go to Home</span></div>
+        <div class="shortcut-item"><kbd>A</kbd><span>Go to About</span></div>
+        <div class="shortcut-item"><kbd>S</kbd><span>Go to Skills</span></div>
+        <div class="shortcut-item"><kbd>P</kbd><span>Go to Portfolio</span></div>
+        <div class="shortcut-item"><kbd>C</kbd><span>Go to Contact</span></div>
+        <div class="shortcut-item"><kbd>T</kbd><span>Toggle Dark/Light</span></div>
+        <div class="shortcut-item"><kbd>↑</kbd><span>Back to Top</span></div>
+        <div class="shortcut-item"><kbd>?</kbd><span>Show Shortcuts</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK CONTACT FLOAT ===== -->
+  <div class="quick-contact" id="quick-contact">
+    <button class="qc-toggle" id="qc-toggle" aria-label="Quick contact">
+      <i class='bx bx-message-dots' id="qc-icon"></i>
+    </button>
+    <div class="qc-menu" id="qc-menu">
+      <a href="https://t.me/+251939672577" target="_blank" rel="noopener" class="qc-btn qc-telegram" aria-label="Telegram">
+        <i class='bx bxl-telegram'></i>
+        <span>Telegram</span>
+      </a>
+      <a href="https://wa.me/251939672577" target="_blank" rel="noopener" class="qc-btn qc-whatsapp" aria-label="WhatsApp">
+        <i class='bx bxl-whatsapp'></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="tel:+251939672577" class="qc-btn qc-phone" aria-label="Call">
+        <i class='bx bx-phone-call'></i>
+        <span>Call Me</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== PARTICLES BACKGROUND ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>SB<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home"      class="nav-link active">Home</a></li>
+        <li><a href="#about"     class="nav-link">About</a></li>
+        <li><a href="#skills"    class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#services"  class="nav-link">Services</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#contact"   class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <i class='bx bx-moon' id="theme-icon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-content reveal">
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <div class="hero-status">
+          <span class="status-dot"></span>
+          <span>Available for Work</span>
+        </div>
+        <h1 class="hero-name">Surafel Birhanu</h1>
+        <div class="hero-typed-wrapper">
+          <span class="hero-typed-prefix">I'm a </span>
+          <span class="hero-typed" id="typed-text"></span>
+          <span class="cursor">|</span>
+        </div>
+        <p class="hero-desc">
+          Passionate about building modern digital experiences — from clean code to stunning visuals.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            <i class='bx bx-briefcase'></i> Hire Me
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class='bx bx-envelope'></i> Contact Me
+          </a>
+          <a href="assets/Surafel_Birhanu_CV.pdf" download class="btn btn-ghost">
+            <i class='bx bx-download'></i> Download CV
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="#" aria-label="GitHub"    class="social-icon"><i class='bx bxl-github'></i></a>
+          <a href="#" aria-label="LinkedIn"  class="social-icon"><i class='bx bxl-linkedin'></i></a>
+          <a href="#" aria-label="Twitter"   class="social-icon"><i class='bx bxl-twitter'></i></a>
+          <a href="#" aria-label="Instagram" class="social-icon"><i class='bx bxl-instagram'></i></a>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <div class="hero-img-wrapper">
+          <div class="hero-img-ring ring-1"></div>
+          <div class="hero-img-ring ring-2"></div>
+          <div class="hero-img-placeholder">
+            <img src="assets/images/2V6A4492.JPG" alt="Surafel Birhanu" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll Down</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get To Know</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <div class="about-img-card glass">
+            <div class="about-img-real">
+              <img src="assets/images/2V6A4496.JPG" alt="Surafel Birhanu — About" />
+            </div>
+            <div class="about-badge badge-1 glass"><i class='bx bx-code-alt'></i> Developer</div>
+            <div class="about-badge badge-2 glass"><i class='bx bx-camera'></i> Photographer</div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <h3 class="about-subtitle">Computer Science Student &amp; Creative Professional</h3>
+          <p class="about-text">
+            Hello! My name is <strong>Surafel Birhanu</strong>. I am a 3rd year Computer Science student
+            passionate about technology, creativity, and digital design. I have skills in HTML, CSS,
+            JavaScript, C++, UI/UX Design, and SQL. Besides programming, I also work as a photographer,
+            graphics designer, and dish expert.
+          </p>
+          <p class="about-text">
+            I completed my elementary education at <strong>Meder Genete 1</strong> and my secondary and
+            preparatory education at <strong>Leku Secondary and Preparatory School</strong>. I am passionate
+            about building modern digital experiences and continuously improving my skills.
+          </p>
+          <div class="about-info-grid">
+            <div class="info-item"><span class="info-label">Name</span><span class="info-value">Surafel Birhanu</span></div>
+            <div class="info-item"><span class="info-label">Location</span><span class="info-value">Leku, Hawassa, Ethiopia</span></div>
+            <div class="info-item"><span class="info-label">Study</span><span class="info-value">3rd Year CS Student</span></div>
+            <div class="info-item"><span class="info-label">Phone</span><span class="info-value">0939672577</span></div>
+          </div>
+          <a href="#contact" class="btn btn-primary mt-1">Let's Talk <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section id="skills" class="skills section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What I Know</span>
+        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">A full-stack toolkit — from pixel-perfect frontends to robust backends and creative design.</p>
+      </div>
+
+      <!-- ── Category Filter Tabs ── -->
+      <div class="skills-tabs reveal">
+        <button class="skills-tab active" data-cat="all">All</button>
+        <button class="skills-tab" data-cat="frontend">Frontend</button>
+        <button class="skills-tab" data-cat="backend">Backend</button>
+        <button class="skills-tab" data-cat="languages">Languages</button>
+        <button class="skills-tab" data-cat="databases">Databases</button>
+        <button class="skills-tab" data-cat="tools">Tools &amp; DevOps</button>
+        <button class="skills-tab" data-cat="creative">Creative</button>
+        <button class="skills-tab" data-cat="ai">AI &amp; Modern</button>
+      </div>
+
+      <!-- ── Category Groups ── -->
+
+      <!-- FRONTEND -->
+      <div class="skill-category reveal" data-group="frontend">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#f97316"><i class='bx bx-code-alt'></i></span>
+          <h3 class="skill-cat-title">Frontend Development</h3>
+          <span class="skill-cat-count">12 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="92" style="--neon:#e34c26"><span class="scn-icon"><i class='bx bxl-html5'></i></span><span class="scn-name">HTML5</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">92%</span></div>
+          <div class="skill-card-new reveal" data-width="88" style="--neon:#264de4"><span class="scn-icon"><i class='bx bxl-css3'></i></span><span class="scn-name">CSS3</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">88%</span></div>
+          <div class="skill-card-new reveal" data-width="85" style="--neon:#f7df1e"><span class="scn-icon"><i class='bx bxl-javascript'></i></span><span class="scn-name">JavaScript</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">85%</span></div>
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#3178c6"><span class="scn-icon"><i class='bx bxl-typescript'></i></span><span class="scn-name">TypeScript</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="78" style="--neon:#61dafb"><span class="scn-icon"><i class='bx bxl-react'></i></span><span class="scn-name">React.js</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">78%</span></div>
+          <div class="skill-card-new reveal" data-width="65" style="--neon:#000000"><span class="scn-icon"><i class='bx bx-layer'></i></span><span class="scn-name">Next.js</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">65%</span></div>
+          <div class="skill-card-new reveal" data-width="82" style="--neon:#38bdf8"><span class="scn-icon"><i class='bx bxl-tailwind-css'></i></span><span class="scn-name">Tailwind CSS</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">82%</span></div>
+          <div class="skill-card-new reveal" data-width="80" style="--neon:#7952b3"><span class="scn-icon"><i class='bx bxl-bootstrap'></i></span><span class="scn-name">Bootstrap</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">80%</span></div>
+          <div class="skill-card-new reveal" data-width="75" style="--neon:#cf649a"><span class="scn-icon"><i class='bx bxl-sass'></i></span><span class="scn-name">Sass / SCSS</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">75%</span></div>
+          <div class="skill-card-new reveal" data-width="60" style="--neon:#ff4d6d"><span class="scn-icon"><i class='bx bx-wind'></i></span><span class="scn-name">Framer Motion</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">60%</span></div>
+          <div class="skill-card-new reveal" data-width="58" style="--neon:#88ce02"><span class="scn-icon"><i class='bx bx-shape-triangle'></i></span><span class="scn-name">GSAP</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">58%</span></div>
+          <div class="skill-card-new reveal" data-width="90" style="--neon:#06b6d4"><span class="scn-icon"><i class='bx bx-mobile-alt'></i></span><span class="scn-name">Responsive Design</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">90%</span></div>
+        </div>
+      </div>
+      <!-- DATABASES -->
+      <div class="skill-category reveal" data-group="databases">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#06b6d4"><i class='bx bx-cylinder'></i></span>
+          <h3 class="skill-cat-title">Databases</h3>
+          <span class="skill-cat-count">4 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#4479a1"><span class="scn-icon"><i class='bx bx-data'></i></span><span class="scn-name">MySQL</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="60" style="--neon:#336791"><span class="scn-icon"><i class='bx bx-table'></i></span><span class="scn-name">PostgreSQL</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">60%</span></div>
+          <div class="skill-card-new reveal" data-width="65" style="--neon:#47a248"><span class="scn-icon"><i class='bx bx-hive'></i></span><span class="scn-name">MongoDB</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">65%</span></div>
+          <div class="skill-card-new reveal" data-width="68" style="--neon:#ffca28"><span class="scn-icon"><i class='bx bxl-firebase'></i></span><span class="scn-name">Firebase</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">68%</span></div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="skill-category reveal" data-group="tools">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#f59e0b"><i class='bx bx-wrench'></i></span>
+          <h3 class="skill-cat-title">Tools &amp; DevOps</h3>
+          <span class="skill-cat-count">6 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="82" style="--neon:#f05032"><span class="scn-icon"><i class='bx bxl-git'></i></span><span class="scn-name">Git</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">82%</span></div>
+          <div class="skill-card-new reveal" data-width="80" style="--neon:#ffffff"><span class="scn-icon"><i class='bx bxl-github'></i></span><span class="scn-name">GitHub</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">80%</span></div>
+          <div class="skill-card-new reveal" data-width="55" style="--neon:#2496ed"><span class="scn-icon"><i class='bx bxl-docker'></i></span><span class="scn-name">Docker</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">55%</span></div>
+          <div class="skill-card-new reveal" data-width="75" style="--neon:#ff6c37"><span class="scn-icon"><i class='bx bx-send'></i></span><span class="scn-name">Postman</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">75%</span></div>
+          <div class="skill-card-new reveal" data-width="88" style="--neon:#007acc"><span class="scn-icon"><i class='bx bx-code-block'></i></span><span class="scn-name">VS Code</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">88%</span></div>
+          <div class="skill-card-new reveal" data-width="62" style="--neon:#fcc624"><span class="scn-icon"><i class='bx bxl-tux'></i></span><span class="scn-name">Linux Basics</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">62%</span></div>
+        </div>
+      </div>
+
+      <!-- CREATIVE -->
+      <div class="skill-category reveal" data-group="creative">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#ec4899"><i class='bx bx-palette'></i></span>
+          <h3 class="skill-cat-title">Creative Skills</h3>
+          <span class="skill-cat-count">6 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="82" style="--neon:#7c3aed"><span class="scn-icon"><i class='bx bx-palette'></i></span><span class="scn-name">UI/UX Design</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">82%</span></div>
+          <div class="skill-card-new reveal" data-width="78" style="--neon:#a259ff"><span class="scn-icon"><i class='bx bxl-figma'></i></span><span class="scn-name">Figma</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">78%</span></div>
+          <div class="skill-card-new reveal" data-width="75" style="--neon:#31a8ff"><span class="scn-icon"><i class='bx bxl-adobe'></i></span><span class="scn-name">Adobe Photoshop</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">75%</span></div>
+          <div class="skill-card-new reveal" data-width="80" style="--neon:#f59e0b"><span class="scn-icon"><i class='bx bx-brush'></i></span><span class="scn-name">Graphic Design</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">80%</span></div>
+          <div class="skill-card-new reveal" data-width="87" style="--neon:#06b6d4"><span class="scn-icon"><i class='bx bx-camera'></i></span><span class="scn-name">Photography</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">87%</span></div>
+          <div class="skill-card-new reveal" data-width="74" style="--neon:#ec4899"><span class="scn-icon"><i class='bx bx-diamond'></i></span><span class="scn-name">Branding Design</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">74%</span></div>
+        </div>
+      </div>
+
+      <!-- AI & MODERN -->
+      <div class="skill-category reveal" data-group="ai">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#10b981"><i class='bx bx-brain'></i></span>
+          <h3 class="skill-cat-title">AI &amp; Modern Technologies</h3>
+          <span class="skill-cat-count">4 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="80" style="--neon:#10b981"><span class="scn-icon"><i class='bx bx-bot'></i></span><span class="scn-name">AI Prompt Eng.</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">80%</span></div>
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#229ed9"><span class="scn-icon"><i class='bx bxl-telegram'></i></span><span class="scn-name">Telegram Bot Dev</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="78" style="--neon:#f59e0b"><span class="scn-icon"><i class='bx bx-plug'></i></span><span class="scn-name">API Integration</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">78%</span></div>
+          <div class="skill-card-new reveal" data-width="68" style="--neon:#8b5cf6"><span class="scn-icon"><i class='bx bx-cog'></i></span><span class="scn-name">Automation</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">68%</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#22c55e"><i class='bx bx-server'></i></span>
+          <h3 class="skill-cat-title">Backend Development</h3>
+          <span class="skill-cat-count">8 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="70" style="--neon:#68a063"><span class="scn-icon"><i class='bx bxl-nodejs'></i></span><span class="scn-name">Node.js</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">70%</span></div>
+          <div class="skill-card-new reveal" data-width="65" style="--neon:#ffffff"><span class="scn-icon"><i class='bx bx-transfer'></i></span><span class="scn-name">Express.js</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">65%</span></div>
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#8892be"><span class="scn-icon"><i class='bx bxl-php'></i></span><span class="scn-name">PHP</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="60" style="--neon:#3776ab"><span class="scn-icon"><i class='bx bxl-python'></i></span><span class="scn-name">Flask</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">60%</span></div>
+          <div class="skill-card-new reveal" data-width="55" style="--neon:#092e20"><span class="scn-icon"><i class='bx bx-cube-alt'></i></span><span class="scn-name">Django</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">55%</span></div>
+          <div class="skill-card-new reveal" data-width="78" style="--neon:#f59e0b"><span class="scn-icon"><i class='bx bx-link'></i></span><span class="scn-name">REST API</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">78%</span></div>
+          <div class="skill-card-new reveal" data-width="68" style="--neon:#ef4444"><span class="scn-icon"><i class='bx bx-lock-alt'></i></span><span class="scn-name">JWT Auth</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">68%</span></div>
+          <div class="skill-card-new reveal" data-width="65" style="--neon:#8b5cf6"><span class="scn-icon"><i class='bx bx-shield-quarter'></i></span><span class="scn-name">Session Mgmt</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">65%</span></div>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="skill-category reveal" data-group="languages">
+        <div class="skill-cat-header">
+          <span class="skill-cat-icon" style="--cat-color:#a855f7"><i class='bx bx-terminal'></i></span>
+          <h3 class="skill-cat-title">Programming Languages</h3>
+          <span class="skill-cat-count">7 skills</span>
+        </div>
+        <div class="skills-grid-new">
+          <div class="skill-card-new reveal" data-width="85" style="--neon:#f7df1e"><span class="scn-icon"><i class='bx bxl-javascript'></i></span><span class="scn-name">JavaScript</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">85%</span></div>
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#3178c6"><span class="scn-icon"><i class='bx bxl-typescript'></i></span><span class="scn-name">TypeScript</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="75" style="--neon:#3776ab"><span class="scn-icon"><i class='bx bxl-python'></i></span><span class="scn-name">Python</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">75%</span></div>
+          <div class="skill-card-new reveal" data-width="62" style="--neon:#f89820"><span class="scn-icon"><i class='bx bxl-java'></i></span><span class="scn-name">Java</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">62%</span></div>
+          <div class="skill-card-new reveal" data-width="70" style="--neon:#00599c"><span class="scn-icon"><i class='bx bx-code'></i></span><span class="scn-name">C++</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">70%</span></div>
+          <div class="skill-card-new reveal" data-width="72" style="--neon:#8892be"><span class="scn-icon"><i class='bx bxl-php'></i></span><span class="scn-name">PHP</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">72%</span></div>
+          <div class="skill-card-new reveal" data-width="68" style="--neon:#336791"><span class="scn-icon"><i class='bx bx-data'></i></span><span class="scn-name">SQL</span><div class="scn-bar-wrap"><div class="scn-bar"></div></div><span class="scn-pct">68%</span></div>
+        </div>
+      </div>
+
+  <!-- ===== EDUCATION SECTION ===== -->
+  <section id="education" class="education section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">My Journey</span>
+        <h2 class="section-title">Education <span class="gradient-text">Timeline</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass">
+            <span class="timeline-year">Elementary</span>
+            <h3 class="timeline-title">Meder Genete Elementary School</h3>
+            <p class="timeline-desc">Completed elementary education with a strong academic foundation, developing early interest in science and technology.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass">
+            <span class="timeline-year">Secondary</span>
+            <h3 class="timeline-title">Leku Secondary School</h3>
+            <p class="timeline-desc">Pursued secondary education at Leku Secondary School, excelling in mathematics, physics, and computer studies.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass">
+            <span class="timeline-year">Preparatory</span>
+            <h3 class="timeline-title">Leku Preparatory School</h3>
+            <p class="timeline-desc">Completed preparatory education, focusing on natural sciences and preparing for university entrance examinations.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal active-timeline">
+          <div class="timeline-dot pulse"></div>
+          <div class="timeline-card glass current">
+            <span class="timeline-year current-badge">Current — 3rd Year</span>
+            <h3 class="timeline-title">Infolink University College</h3>
+            <div class="timeline-meta">
+              <span class="timeline-badge"><i class='bx bx-map-pin'></i> Hawassa, Sidama, Ethiopia</span>
+              <span class="timeline-badge"><i class='bx bx-book-open'></i> Bachelor of Science in Computer Science</span>
+            </div>
+            <p class="timeline-desc">Currently pursuing a BSc in Computer Science at Infolink University College, Hawassa. Specializing in software development, UI/UX design, database systems, and creative digital media.</p>
+            <a href="https://www.infolinkuniversity.edu.et" target="_blank" rel="noopener" class="timeline-link">
+              <i class='bx bx-link-external'></i> Visit University Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section id="services" class="services section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What I Offer</span>
+        <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass reveal">
+          <div class="service-icon"><i class='bx bx-code-alt'></i></div>
+          <h3 class="service-title">Website Development</h3>
+          <p class="service-desc">Building modern, responsive, and performant websites using HTML, CSS, and JavaScript with clean, maintainable code.</p>
+          <a href="#contact" class="service-link">Get Started <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="service-card glass reveal">
+          <div class="service-icon"><i class='bx bx-palette'></i></div>
+          <h3 class="service-title">UI/UX Design</h3>
+          <p class="service-desc">Crafting intuitive and visually stunning user interfaces with a focus on user experience and modern design principles.</p>
+          <a href="#contact" class="service-link">Get Started <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="service-card glass reveal">
+          <div class="service-icon"><i class='bx bx-camera'></i></div>
+          <h3 class="service-title">Photography</h3>
+          <p class="service-desc">Professional photography services for events, portraits, products, and creative shoots with expert post-processing.</p>
+          <a href="#contact" class="service-link">Get Started <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="service-card glass reveal">
+          <div class="service-icon"><i class='bx bx-brush'></i></div>
+          <h3 class="service-title">Graphic Design</h3>
+          <p class="service-desc">Creating eye-catching logos, banners, social media graphics, and brand identities that leave a lasting impression.</p>
+          <a href="#contact" class="service-link">Get Started <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="service-card glass reveal">
+          <div class="service-icon"><i class='bx bx-restaurant'></i></div>
+          <h3 class="service-title">Dish Preparation</h3>
+          <p class="service-desc">Expert culinary skills in preparing a variety of traditional and modern dishes for events, gatherings, and special occasions.</p>
+          <a href="#contact" class="service-link">Get Started <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO SECTION ===== -->
+  <section id="portfolio" class="portfolio section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">My Work</span>
+        <h2 class="section-title">My <span class="gradient-text">Portfolio</span></h2>
+      </div>
+      <!-- Filter Buttons -->
+      <div class="portfolio-filters reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Design</button>
+        <button class="filter-btn" data-filter="photo">Photography</button>
+        <button class="filter-btn" data-filter="graphics">Graphics Design</button>
+        <button class="filter-btn" data-filter="templates">Design Templates</button>
+      </div>
+      <!-- Portfolio Grid -->
+      <div class="portfolio-grid" id="portfolio-grid">
+        <div class="portfolio-item reveal" data-category="web">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img web-placeholder"><i class='bx bx-globe'></i><span>Web Project 1</span></div>
+            <div class="portfolio-overlay">
+              <h4>E-Commerce Website</h4>
+              <p>Web Design</p>
+              <button class="portfolio-preview-btn" data-title="E-Commerce Website" data-cat="Web Design" data-desc="A fully responsive e-commerce website with modern UI, product filtering, and cart functionality."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="web">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img web-placeholder"><i class='bx bx-layout'></i><span>Web Project 2</span></div>
+            <div class="portfolio-overlay">
+              <h4>Portfolio Template</h4>
+              <p>Web Design</p>
+              <button class="portfolio-preview-btn" data-title="Portfolio Template" data-cat="Web Design" data-desc="A clean and modern portfolio template built with HTML, CSS, and JavaScript."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="web">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img web-placeholder"><i class='bx bx-mobile-alt'></i><span>Web Project 3</span></div>
+            <div class="portfolio-overlay">
+              <h4>Mobile-First App UI</h4>
+              <p>Web Design</p>
+              <button class="portfolio-preview-btn" data-title="Mobile-First App UI" data-cat="Web Design" data-desc="A mobile-first web application UI with smooth animations and intuitive navigation."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="photo">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img photo-real">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Nature Photography — Ethiopian Landscape" loading="lazy" />
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Nature Photography</h4>
+              <p>Photography</p>
+              <button class="portfolio-preview-btn"
+                data-title="Nature Photography"
+                data-cat="Photography"
+                data-img="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=85"
+                data-desc="Stunning nature photography capturing the beauty of Ethiopian landscapes, mountains, and wildlife in their natural habitat.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="photo">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img photo-real">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Portrait Photography Session" loading="lazy" />
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Portrait Session</h4>
+              <p>Photography</p>
+              <button class="portfolio-preview-btn"
+                data-title="Portrait Session"
+                data-cat="Photography"
+                data-img="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=85"
+                data-desc="Professional portrait photography with creative lighting, composition techniques, and expert post-processing for stunning results.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="photo">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img photo-real">
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Event Photography Coverage" loading="lazy" />
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Event Coverage</h4>
+              <p>Photography</p>
+              <button class="portfolio-preview-btn"
+                data-title="Event Coverage"
+                data-cat="Photography"
+                data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=85"
+                data-desc="Complete event photography coverage with candid and posed shots, capturing every memorable moment of your special occasion.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="photo">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img photo-real">
+              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80" alt="Street Photography" loading="lazy" />
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Street Photography</h4>
+              <p>Photography</p>
+              <button class="portfolio-preview-btn"
+                data-title="Street Photography"
+                data-cat="Photography"
+                data-img="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=85"
+                data-desc="Authentic street photography documenting everyday life, culture, and the vibrant energy of Ethiopian cities and communities.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="photo">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img photo-real">
+              <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=600&q=80" alt="Golden Hour Photography" loading="lazy" />
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Golden Hour Shoot</h4>
+              <p>Photography</p>
+              <button class="portfolio-preview-btn"
+                data-title="Golden Hour Shoot"
+                data-cat="Photography"
+                data-img="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=800&q=85"
+                data-desc="Breathtaking golden hour photography using natural light to create warm, dramatic, and emotionally powerful images.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="graphics">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img graphics-placeholder"><i class='bx bx-shape-circle'></i><span>Design 1</span></div>
+            <div class="portfolio-overlay">
+              <h4>Brand Identity</h4>
+              <p>Graphics Design</p>
+              <button class="portfolio-preview-btn" data-title="Brand Identity" data-cat="Graphics Design" data-desc="Complete brand identity design including logo, color palette, typography, and brand guidelines."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="graphics">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img graphics-placeholder"><i class='bx bx-brush-alt'></i><span>Design 2</span></div>
+            <div class="portfolio-overlay">
+              <h4>Social Media Kit</h4>
+              <p>Graphics Design</p>
+              <button class="portfolio-preview-btn" data-title="Social Media Kit" data-cat="Graphics Design" data-desc="A complete social media graphics kit with templates for posts, stories, and banners."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item reveal" data-category="graphics">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img graphics-placeholder"><i class='bx bx-font'></i><span>Design 3</span></div>
+            <div class="portfolio-overlay">
+              <h4>Poster Design</h4>
+              <p>Graphics Design</p>
+              <button class="portfolio-preview-btn" data-title="Poster Design" data-cat="Graphics Design" data-desc="Creative poster designs for events, promotions, and awareness campaigns."><i class='bx bx-zoom-in'></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DESIGN TEMPLATES ===== -->
+
+        <!-- Wedding Template -->
+        <div class="portfolio-item reveal" data-category="templates">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img template-placeholder wedding-bg">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+                   alt="Wedding Design Template" loading="lazy" />
+              <div class="template-label"><i class='bx bx-heart'></i> Wedding</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Wedding Invitation</h4>
+              <p>Design Template</p>
+              <button class="portfolio-preview-btn"
+                data-title="Wedding Invitation Template"
+                data-cat="Design Template"
+                data-img="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=85"
+                data-desc="Elegant wedding invitation and stationery template with floral motifs, gold accents, and romantic typography — fully customisable for any couple's special day.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graduation Template -->
+        <div class="portfolio-item reveal" data-category="templates">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img template-placeholder graduation-bg">
+              <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=600&q=80"
+                   alt="Graduation Design Template" loading="lazy" />
+              <div class="template-label"><i class='bx bx-certification'></i> Graduation</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Graduation Announcement</h4>
+              <p>Design Template</p>
+              <button class="portfolio-preview-btn"
+                data-title="Graduation Announcement Template"
+                data-cat="Design Template"
+                data-img="https://images.unsplash.com/photo-1627556704302-624286467c65?w=800&q=85"
+                data-desc="Modern graduation announcement and certificate template with bold typography, academic colours, and celebratory design elements for any level of achievement.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday Template -->
+        <div class="portfolio-item reveal" data-category="templates">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img template-placeholder birthday-bg">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+                   alt="Birthday Design Template" loading="lazy" />
+              <div class="template-label"><i class='bx bx-gift'></i> Birthday</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Birthday Card &amp; Banner</h4>
+              <p>Design Template</p>
+              <button class="portfolio-preview-btn"
+                data-title="Birthday Card & Banner Template"
+                data-cat="Design Template"
+                data-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85"
+                data-desc="Vibrant and fun birthday card, banner, and social media template with colourful balloons, confetti, and playful typography for all ages.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster Design Template -->
+        <div class="portfolio-item reveal" data-category="templates">
+          <div class="portfolio-card glass">
+            <div class="portfolio-img template-placeholder poster-bg">
+              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"
+                   alt="Poster Design Template" loading="lazy" />
+              <div class="template-label"><i class='bx bx-image-alt'></i> Poster</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h4>Event Poster Template</h4>
+              <p>Design Template</p>
+              <button class="portfolio-preview-btn"
+                data-title="Event Poster Design Template"
+                data-cat="Design Template"
+                data-img="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=85"
+                data-desc="Professional event poster template with bold layout, striking colour gradients, and flexible typography — perfect for concerts, conferences, and promotions.">
+                <i class='bx bx-zoom-in'></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal glass">
+      <button class="modal-close" id="modal-close"><i class='bx bx-x'></i></button>
+      <div class="modal-img-wrap" id="modal-img-wrap">
+        <!-- filled by JS: either <img> or icon placeholder -->
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="modal-cat"></span>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <a href="#contact" class="btn btn-primary modal-cta">Hire Me For This</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STATISTICS SECTION ===== -->
+  <section class="stats section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class='bx bx-check-circle'></i></div>
+          <h3 class="stat-number" data-target="25">0</h3>
+          <p class="stat-label">Projects Completed</p>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class='bx bx-smile'></i></div>
+          <h3 class="stat-number" data-target="18">0</h3>
+          <p class="stat-label">Happy Clients</p>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class='bx bx-brain'></i></div>
+          <h3 class="stat-number" data-target="12">0</h3>
+          <p class="stat-label">Skills Learned</p>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon"><i class='bx bx-calendar'></i></div>
+          <h3 class="stat-number" data-target="3">0</h3>
+          <p class="stat-label">Years Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What They Say</span>
+        <h2 class="section-title">Client <span class="gradient-text">Testimonials</span></h2>
+        <p class="section-subtitle">Real feedback from real clients — people I've had the pleasure of working with.</p>
+      </div>
+
+      <!-- ── Rating Summary Bar ── -->
+      <div class="rating-summary glass reveal">
+        <div class="rating-score">
+          <span class="rating-big">5.0</span>
+          <div class="rating-stars-big">★★★★★</div>
+          <span class="rating-count">Based on 8 reviews</span>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row"><span>5 ★</span><div class="rbar-wrap"><div class="rbar" style="width:88%"></div></div><span>88%</span></div>
+          <div class="rating-bar-row"><span>4 ★</span><div class="rbar-wrap"><div class="rbar" style="width:12%"></div></div><span>12%</span></div>
+          <div class="rating-bar-row"><span>3 ★</span><div class="rbar-wrap"><div class="rbar" style="width:0%"></div></div><span>0%</span></div>
+          <div class="rating-bar-row"><span>2 ★</span><div class="rbar-wrap"><div class="rbar" style="width:0%"></div></div><span>0%</span></div>
+          <div class="rating-bar-row"><span>1 ★</span><div class="rbar-wrap"><div class="rbar" style="width:0%"></div></div><span>0%</span></div>
+        </div>
+        <div class="rating-tags">
+          <span class="rtag"><i class='bx bx-check'></i> Web Development</span>
+          <span class="rtag"><i class='bx bx-check'></i> Photography</span>
+          <span class="rtag"><i class='bx bx-check'></i> Graphic Design</span>
+          <span class="rtag"><i class='bx bx-check'></i> UI/UX Design</span>
+        </div>
+      </div>
+
+      <!-- ── Testimonial Cards ── -->
+      <div class="testimonials-wrapper reveal">
+        <div class="testimonials-track" id="testimonials-track">
+
+          <!-- Card 1 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#7c3aed">AB</div>
+              <div class="tc-info">
+                <strong>Abebe Kebede</strong>
+                <span>Business Owner · Hawassa</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Web Dev</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Surafel delivered an outstanding website for our business. His attention to detail and modern design sense exceeded our expectations. The site loads fast, looks great on mobile, and our customers love it. Highly recommended!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> March 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 12 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#06b6d4">TA</div>
+              <div class="tc-info">
+                <strong>Tigist Alemu</strong>
+                <span>Event Organizer · Sidama</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Photography</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The photography work Surafel did for our graduation event was absolutely breathtaking. Every shot was perfectly composed and the editing was flawless. He captured moments we will treasure forever. Professional, punctual, and talented!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> January 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 9 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#f59e0b">DH</div>
+              <div class="tc-info">
+                <strong>Dawit Haile</strong>
+                <span>Startup Founder · Addis Ababa</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Graphic Design</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Surafel designed our brand identity from scratch — logo, business cards, social media kit, everything. The visual materials he created perfectly represent our company values. He listened carefully and delivered beyond what we imagined. Amazing work!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> February 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 15 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#10b981">MT</div>
+              <div class="tc-info">
+                <strong>Meron Tadesse</strong>
+                <span>Product Manager · Hawassa</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">UI/UX Design</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Working with Surafel on our UI/UX project was a great experience. He understood our vision immediately and delivered a beautiful, user-friendly interface. The wireframes were clean, the final design was stunning, and the handoff was smooth."</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> April 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 11 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#ef4444">YG</div>
+              <div class="tc-info">
+                <strong>Yonas Girma</strong>
+                <span>Restaurant Owner · Leku</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Web Dev</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Surafel built our restaurant's online menu and booking page. It's clean, fast, and our customers find it very easy to use. He also helped us with our social media graphics. We saw a 40% increase in online orders within the first month!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> May 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 18 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#8b5cf6">BW</div>
+              <div class="tc-info">
+                <strong>Birtukan Wolde</strong>
+                <span>Wedding Planner · Hawassa</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Photography</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"We hired Surafel for a wedding photography and invitation design package. The photos were cinematic and the invitation cards were absolutely gorgeous. Every guest complimented the design. He is creative, professional, and a joy to work with!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> March 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 22 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#0ea5e9">SK</div>
+              <div class="tc-info">
+                <strong>Samuel Kebede</strong>
+                <span>NGO Coordinator · Sidama</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">Graphic Design</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Surafel created awareness posters and a full campaign visual kit for our NGO.
+               The designs were impactful, culturally sensitive, and delivered on time. 
+               His understanding of our mission and ability to translate it visually was impressive."</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> February 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 8 found helpful</span>
+            </div>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="testimonial-card glass">
+            <div class="tc-top">
+              <div class="tc-avatar" style="--av-color:#ec4899">HB</div>
+              <div class="tc-info">
+                <strong>Hana Bekele</strong>
+                <span>CS Student · Infolink UC</span>
+                <div class="tc-verified"><i class='bx bx-badge-check'></i> Verified Client</div>
+              </div>
+              <div class="tc-service-tag">UI/UX Design</div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Surafel helped me design the UI for my final year project. 
+              He was patient, creative, and explained every design decision clearly. 
+              The interface he designed got praised by our professors. 
+              I couldn't have done it without his guidance and skill!"</p>
+            <div class="tc-footer">
+              <span class="tc-date"><i class='bx bx-calendar'></i> April 2025</span>
+              <span class="tc-helpful"><i class='bx bx-like'></i> 7 found helpful</span>
+            </div>
+          </div>
+
+        </div><!-- end track -->
+
+        <div class="testimonial-controls">
+          <button class="testimonial-btn" id="prev-btn"><i class='bx bx-chevron-left'></i></button>
+          <div class="testimonial-dots" id="testimonial-dots"></div>
+          <button class="testimonial-btn" id="next-btn"><i class='bx bx-chevron-right'></i></button>
+        </div>
+      </div><!-- end wrapper -->
+
+      <!-- ── Leave a Review CTA ── -->
+      <div class="review-cta glass reveal">
+        <div class="review-cta-text">
+          <i class='bx bx-edit-alt'></i>
+          <div>
+            <strong>Worked with me before?</strong>
+            <span>I'd love to hear your feedback — it helps me grow and helps others decide.</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary">
+          <i class='bx bx-star'></i> Leave a Review
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="contact section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info reveal">
+          <h3 class="contact-subtitle">Let's Work Together</h3>
+          <p class="contact-text">Have a project in mind or want to collaborate? Feel free to reach out — I'd love to hear from you!</p>
+          <div class="contact-details">
+            <div class="contact-item glass">
+              <div class="contact-icon"><i class='bx bx-map'></i></div>
+              <div>
+                <strong>Address</strong>
+                <span>Meder Genete, Leku, Hawassa, Sidama, Ethiopia</span>
+              </div>
+            </div>
+            <div class="contact-item glass">
+              <div class="contact-icon"><i class='bx bx-phone'></i></div>
+              <div>
+                <strong>Phone</strong>
+                <span>0939672577 / 0939672606</span>
+              </div>
+            </div>
+            <div class="contact-item glass">
+              <div class="contact-icon"><i class='bx bx-envelope'></i></div>
+              <div>
+                <strong>Email</strong>
+                <span>surafelbirhanu@email.com</span>
+              </div>
+            </div>
+            <div class="contact-item glass">
+              <div class="contact-icon"><i class='bx bx-buildings'></i></div>
+              <div>
+                <strong>University</strong>
+                <span>Infolink University College, Hawassa</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#" class="social-icon" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            <a href="#" class="social-icon" aria-label="Telegram"><i class='bx bxl-telegram'></i></a>
+          </div>
+        </div>
+        <!-- Contact Form -->
+        <form class="contact-form glass reveal" id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" id="form-name" name="name" placeholder="Your Name" required autocomplete="off" />
+            <label for="form-name">Your Name</label>
+            <span class="form-error" id="name-error"></span>
+          </div>
+          <div class="form-group">
+            <input type="email" id="form-email" name="email" placeholder="Your Email" required autocomplete="off" />
+            <label for="form-email">Your Email</label>
+            <span class="form-error" id="email-error"></span>
+          </div>
+          <div class="form-group">
+            <input type="text" id="form-subject" name="subject" placeholder="Subject" required autocomplete="off" />
+            <label for="form-subject">Subject</label>
+            <span class="form-error" id="subject-error"></span>
+          </div>
+          <div class="form-group">
+            <textarea id="form-message" name="message" placeholder="Your Message" rows="5" required></textarea>
+            <label for="form-message">Your Message</label>
+            <span class="form-error" id="message-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class='bx bx-send'></i> Send Message
+          </button>
+          <div class="form-success" id="form-success">
+            <i class='bx bx-check-circle'></i> Message sent successfully! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP SECTION ===== -->
+  <section class="map-section">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom:2rem;">
+        <span class="section-tag">Find Me Here</span>
+        <h2 class="section-title">My <span class="gradient-text">Location</span></h2>
+        <p class="map-subtitle">Hawassa, Sidama Region, Ethiopia — where I study, create, and build.</p>
+      </div>
+      <div class="map-wrapper reveal glass">
+        <div class="map-info-bar">
+          <div class="map-info-item">
+            <i class='bx bx-map-pin'></i>
+            <span>Meder Genete, Leku, Hawassa, Sidama, Ethiopia</span>
+          </div>
+          <div class="map-info-item">
+            <i class='bx bx-buildings'></i>
+            <span>Infolink University College, Hawassa</span>
+          </div>
+          <a href="https://maps.google.com/?q=Hawassa,+Sidama,+Ethiopia" target="_blank" rel="noopener" class="btn btn-primary map-directions-btn">
+            <i class='bx bx-navigation'></i> Get Directions
+          </a>
+        </div>
+        <!-- Embedded Google Map — Hawassa, Sidama, Ethiopia -->
+        <div class="map-embed-wrap">
+          <iframe
+            title="Hawassa, Sidama, Ethiopia — Surafel Birhanu Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.55!2d38.4667!3d7.0621!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17b15a0a5e5e5e5f%3A0x0!2sHawassa%2C+Sidama%2C+Ethiopia!5e0!3m2!1sen!2set!4v1700000000000"
+            width="100%" height="420"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo footer-logo">
+            <span class="logo-bracket">&lt;</span>SB<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Computer Science Student &amp; Creative Professional based in Leku, Ethiopia.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+            <a href="#" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            <a href="#" aria-label="Telegram"><i class='bx bxl-telegram'></i></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">UI/UX Design</a></li>
+            <li><a href="#services">Photography</a></li>
+            <li><a href="#services">Graphic Design</a></li>
+            <li><a href="#services">Dish Preparation</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact-col">
+          <h4>Contact</h4>
+          <p><i class='bx bx-map'></i> Leku, Hawassa, Sidama, Ethiopia</p>
+          <p><i class='bx bx-phone'></i> 0939672577</p>
+          <p><i class='bx bx-envelope'></i> surafelbirhanu@email.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Surafel Birhanu. All rights reserved.</p>
+        <p>Designed &amp; Built with <span class="heart">♥</span> by Surafel Birhanu</p>
+        <button class="shortcuts-hint" id="shortcuts-hint" aria-label="Keyboard shortcuts">
+          <kbd>?</kbd> Shortcuts
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class='bx bx-up-arrow-alt'></i>
+  </button>
+
+  <!-- ===== MAIN SCRIPT ===== -->
+  <script src="js/main.js"></script>
+</body>
+</html>
